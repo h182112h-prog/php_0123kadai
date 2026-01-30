@@ -22,6 +22,7 @@ function db_conn() {
     $db_pw = ''; //パスワード
     // $db_port = 3306; //ポート番号（さくらサーバーで確認必須）
 
+    
     $server_info = 'mysql:dbname=' . $db_name . ';charset=utf8;host=' . $db_host;
     //  . ';port=' . $db_port;
     $pdo = new PDO($server_info, $db_id, $db_pw, array(
