@@ -1,4 +1,10 @@
+
 <?php
+
+session_start();
+require_once('funcs.php');
+loginCheck();
+
 $id = $_GET['id'];
 
 // var_dump($id);
@@ -39,8 +45,18 @@ if ($status === false) {
 <body>
     <header>
         <nav>
-            <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 20px;">
                 <div><a href="select.php">データ一覧</a></div>
+                <div class="header-actions">
+                    <?php
+                    if (session_status() == PHP_SESSION_NONE) session_start();
+                    if (isset($_SESSION['chk_ssid']) && $_SESSION['chk_ssid'] === session_id()) {
+                        echo '<a class="btn" href="logout.php">🔓 ログアウト</a>';
+                    } else {
+                        echo '<a class="btn btn-outline" href="login.php">🔐 ログイン</a>';
+                    }
+                    ?>
+                </div>
             </div>
         </nav>
     </header>

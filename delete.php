@@ -1,5 +1,9 @@
 <?php
 
+session_start();
+require_once('funcs.php');
+loginCheck();
+
 $id = $_GET['id'];
 require_once('funcs.php');
 $pdo = db_conn(); //returnした関数内の$pdoを代入

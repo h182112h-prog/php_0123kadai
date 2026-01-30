@@ -1,4 +1,8 @@
 <?php
+session_start();
+require_once('funcs.php');
+loginCheck();
+
 //1. POSTデータ取得
 //1. POSTデータ取得
 $id = $_POST['id']; //<-忘れない

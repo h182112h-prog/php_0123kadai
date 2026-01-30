@@ -1,6 +1,7 @@
 <?php
 //共通に使う関数を記述
 //XSS対応（ echoする場所で使用！それ以外はNG ）
+
 function h($str){
     return htmlspecialchars($str, ENT_QUOTES);
 }
@@ -8,10 +9,10 @@ function h($str){
 //DB接続
 function db_conn() {
   try {
-    //ローカルホスト対応
-    // $db_name = 'gs_db_0116kadai',
-    // $db_host = 'localhost',
-    // $db_id = 'root',
+    // ローカルホスト対応
+    // $db_name = 'gs_db_0123kadai';
+    // $db_host = 'localhost';
+    // $db_id = 'root';
     // $db_pw = '';
 
     //デプロイ対応
@@ -19,9 +20,10 @@ function db_conn() {
     $db_host = '';  //DBホスト
     $db_id = ''; //ユーザー名（さくらサーバーはDB名と同じ）
     $db_pw = ''; //パスワード
-    $db_port = 3306; //ポート番号（さくらサーバーで確認必須）
+    // $db_port = 3306; //ポート番号（さくらサーバーで確認必須）
 
-    $server_info = 'mysql:dbname=' . $db_name . ';charset=utf8;host=' . $db_host . ';port=' . $db_port;
+    $server_info = 'mysql:dbname=' . $db_name . ';charset=utf8;host=' . $db_host;
+    //  . ';port=' . $db_port;
     $pdo = new PDO($server_info, $db_id, $db_pw, array(
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_TIMEOUT => 5
@@ -31,5 +33,18 @@ function db_conn() {
     exit('DBConnectError: ' . $e->getMessage());
   }
 }
+
+// //SessionCheck（スケルトン）
+// 2 references
+// function sschk(){
+// ログインチェク処理 loginCheck()
+function loginCheck() {
+    if (!isset($_SESSION['chk_ssid']) || $_SESSION['chk_ssid'] !== session_id()) {
+        exit('LOGIN ERROR');
+    }
+    session_regenerate_id(true);
+    $_SESSION['chk_ssid'] = session_id();
+}
+// }
 
 ?>

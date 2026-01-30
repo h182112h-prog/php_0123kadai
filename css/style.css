@@ -1,0 +1,46 @@
+:root{
+  --navy-900: #0b1a2b;
+  --navy-700: #123456;
+  --navy-500: #2b4b7c;
+  --accent: #667eea;
+  --muted: #f1f5fb;
+  --white: #ffffff;
+}
+*{box-sizing:border-box}
+body.page-body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin:0;
+  background: linear-gradient(180deg,var(--navy-900), #0e2a47 60%);
+  color:var(--white);
+  min-height:100vh;
+}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(90deg,var(--navy-900),var(--navy-700));padding:14px 0;box-shadow:0 3px 12px rgba(0,0,0,0.35)}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{color:var(--white);font-weight:800;font-size:18px;text-decoration:none}
+.main-nav a{color:var(--muted);text-decoration:none;margin-left:18px;padding:8px 12px;border-radius:8px;transition:all .15s}
+.main-nav a:hover{background:rgba(255,255,255,0.04);color:var(--white)}
+.main-container{padding:40px 0}
+.card{background:var(--white);color:#222;border-radius:10px;padding:24px;box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+/* Buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--white);text-decoration:none;font-weight:700}
+.btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.06);color:var(--white)}
+/* Forms */
+.form-center{max-width:480px;margin:0 auto}
+.input{width:100%;padding:12px;border-radius:8px;border:1px solid #e6eefb;background:#f7faff}
+.input:focus{outline:2px solid rgba(102,126,234,0.2)}
+/* Table */
+.table-responsive{overflow:auto}
+table.hr-table{width:100%;border-collapse:collapse;background:transparent}
+table.hr-table th, table.hr-table td{padding:14px;text-align:left;border-bottom:1px solid #eef3fb;background:var(--white);color:#222}
+table.hr-table thead th{background:var(--navy-700);color:var(--white)}
+.action-cell{display:flex;gap:8px}
+.action-cell a{padding:8px 12px;border-radius:8px;text-decoration:none}
+.edit-btn{background:linear-gradient(90deg,var(--accent),#8b6cf2);color:#fff}
+.delete-btn{background:#ff6b6b;color:#fff}
+/* Empty state */
+.empty-state{background:transparent;color:var(--muted);text-align:center;padding:60px;border-radius:10px}
+/* Footer */
+.site-footer{padding:18px 0;text-align:center;color:rgba(255,255,255,0.6)}
+/* Responsive */
+@media (max-width:720px){.main-nav a{margin-left:8px;padding:6px 8px;font-size:14px}.header-inner{padding:0 8px}}
